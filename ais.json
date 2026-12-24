@@ -1,0 +1,16 @@
+{
+  "ais": [
+    {"id": "gemini", "name": "Gemini", "base_url": "https://generativelanguage.googleapis.com/v1beta/openai", "needs_key": true, "note": "Free tier", "key_page": "https://aistudio.google.com/apikey", "day_ends": "America/Los_Angeles", "model": "gemini-3.1-flash-lite", "sees": true},
+    {"id": "groq", "name": "Groq", "base_url": "https://api.groq.com/openai/v1", "needs_key": true, "note": "Free, small daily limit", "key_page": "https://console.groq.com/keys", "day_ends": "", "model": "", "sees": null},
+    {"id": "openrouter", "name": "OpenRouter", "base_url": "https://openrouter.ai/api/v1", "needs_key": true, "note": "Free models end in :free", "key_page": "https://openrouter.ai/settings/keys", "day_ends": "UTC", "model": "", "sees": null},
+    {"id": "mistral", "name": "Mistral", "base_url": "https://api.mistral.ai/v1", "needs_key": true, "note": "Check its current free plan", "key_page": "https://console.mistral.ai/api-keys", "day_ends": "", "model": "", "sees": null},
+    {"id": "deepseek", "name": "DeepSeek", "base_url": "https://api.deepseek.com", "needs_key": true, "note": "Paid, needs credit", "key_page": "https://platform.deepseek.com/api_keys", "day_ends": "", "model": "deepseek-flash", "sees": null},
+    {"id": "ollama", "name": "Ollama", "base_url": "http://localhost:11434/v1", "needs_key": false, "note": "Runs on your PC, no key", "key_page": "https://ollama.com/download", "day_ends": "", "model": "", "sees": null},
+    {"id": "custom", "name": "Custom", "base_url": "", "needs_key": true, "note": "Type your own address", "key_page": "", "day_ends": "", "model": "", "sees": null}
+  ],
+  "order": {
+    "ask": ["gemini", "groq", "openrouter", "mistral", "deepseek", "ollama", "custom"],
+    "coding": ["gemini", "groq", "mistral", "deepseek", "openrouter", "ollama", "custom"],
+    "writing": ["gemini", "mistral", "openrouter", "groq", "ollama", "deepseek", "custom"]
+  }
+}

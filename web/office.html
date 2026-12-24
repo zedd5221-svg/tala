@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AI Office</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="office.css">
+</head>
+<body>
+<main>
+  <section id="stage" aria-hidden="true">
+    <canvas id="room"></canvas>
+    <div id="tags"></div>
+  </section>
+
+  <section id="talk">
+    <canvas id="face" width="38" height="36" aria-hidden="true"></canvas>
+    <div>
+      <h2><span id="who"></span> <span id="by"></span></h2>
+      <p id="typed" aria-hidden="true"></p>
+      <p id="said" class="unseen" role="status"></p>
+      <form id="ask">
+        <button id="to" type="button" title="Let anyone answer" hidden></button>
+        <input id="question" type="text" maxlength="4000" autocomplete="off" aria-label="Your question">
+        <button id="send">Ask</button>
+        <button id="hush" type="button" class="main" hidden>Stop</button>
+      </form>
+    </div>
+  </section>
+
+  <aside>
+    <div class="title"><h1>AI Office</h1><button id="settings" type="button">Settings</button></div>
+    <div class="sound">
+      <button id="music" type="button" aria-pressed="true">Music on</button>
+      <button id="effects" type="button" aria-pressed="true">Sounds on</button>
+      <button id="next" type="button">Next tune</button>
+      <label>Volume <input id="volume" type="range" min="0" max="100" step="5"></label>
+      <p id="tune"></p>
+    </div>
+    <ul id="list"></ul>
+    <p id="empty" hidden>No AI yet. Add one to ais.json, then start again.</p>
+  </aside>
+</main>
+<script src="qrc:///qtwebchannel/qwebchannel.js"></script>
+<script src="sound.js"></script>
+<script src="robots.js"></script>
+<script src="office.js"></script>
+</body>
+</html>

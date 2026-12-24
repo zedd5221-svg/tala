@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="settings.css">
+</head>
+<body>
+<main>
+  <div class="title"><h1>Settings</h1><span><button id="tostart" type="button" aria-pressed="false">Start-up</button> <button id="tomic" type="button" aria-pressed="false">Microphone</button> <button id="tovoice" type="button" aria-pressed="false">Voice</button> <button id="close" type="button">Back</button></span></div>
+  <section id="start" class="page" hidden>
+    <header>
+      <canvas id="hello" width="38" height="36" aria-hidden="true"></canvas>
+      <div><h2 id="startname"></h2><p class="quiet">Closing the office does not stop her. Right-click the star next to the clock to quit.</p></div>
+    </header>
+    <div>
+      <h3>Speech files</h3>
+      <p id="files" role="status"></p>
+      <canvas id="progress" width="160" height="8" role="progressbar" aria-label="Download" aria-valuemin="0" hidden></canvas>
+      <div class="line"><button id="get" type="button" class="main">Download</button><button id="stopget" type="button">Stop</button></div>
+      <p id="fileswrong" class="wrong" role="alert"></p>
+    </div>
+    <div>
+      <h3>Windows</h3>
+      <div class="line"><label class="pick"><input id="windows" type="checkbox"><span id="windowslabel"></span></label></div>
+      <p id="windowsnote" class="quiet"></p>
+    </div>
+  </section>
+  <section id="mic" class="page" hidden>
+    <header>
+      <canvas id="ear" width="38" height="36" aria-hidden="true"></canvas>
+      <div><h2 id="micname"></h2><p class="quiet">What she hears stays on this computer. Only your question goes to an AI, as text.</p></div>
+    </header>
+    <div class="line"><label class="pick"><input id="on" type="checkbox"><span id="onlabel"></span></label><p id="micstate" role="status"></p><button id="getfiles" type="button" class="main" hidden>Get them</button></div>
+    <div>
+      <h3>Practice</h3>
+      <div class="line"><button id="practice" type="button" class="main">Practice</button><canvas id="level" width="60" height="8" aria-hidden="true"></canvas><p id="count" role="status"></p></div>
+    </div>
+    <div>
+      <label for="sensitivity">Sensitivity</label>
+      <input id="sensitivity" type="range" min="1" max="5" step="1">
+      <p class="quiet">More to the right, she hears you sooner, but also when you did not call her.</p>
+    </div>
+    <div>
+      <h3>Microphone</h3>
+      <div id="mics" role="radiogroup" aria-label="Microphone"></div>
+    </div>
+    <div>
+      <h3>I speak</h3>
+      <div class="line" role="radiogroup" aria-label="I speak"><label class="pick"><input type="radio" name="languages" value="both"><span>English and Taglish</span></label><label class="pick"><input type="radio" name="languages" value="english"><span>English only</span></label></div>
+    </div>
+    <div>
+      <h3>Writing down what you say</h3>
+      <div class="line" role="radiogroup" aria-label="Writing down what you say"><label class="pick"><input type="radio" name="size" value="small"><span>Careful, slower</span></label><label class="pick"><input type="radio" name="size" value="base"><span>Quick, more mistakes</span></label></div>
+    </div>
+  </section>
+  <section id="voice" class="page" hidden>
+    <header>
+      <canvas id="mouth" width="38" height="36" aria-hidden="true"></canvas>
+      <div><h2 id="voicename"></h2><p class="quiet">She uses the voices of this computer. What she says is not sent anywhere for that.</p></div>
+    </header>
+    <label class="pick"><input id="answers" type="checkbox"><span>Say answers out loud</span></label>
+    <div>
+      <h3>Voice</h3>
+      <div id="voices" role="radiogroup" aria-label="Voice"></div>
+      <p id="english" class="quiet" hidden>There is no Filipino voice on this computer, so Tagalog words will sound English.</p>
+    </div>
+    <div>
+      <label for="speed">Speed</label>
+      <input id="speed" type="range" step="15">
+      <label for="loud">Volume</label>
+      <input id="loud" type="range" min="10" max="100" step="10">
+    </div>
+    <div class="line"><button id="try" type="button" class="main">Hear it</button><p id="voicewrong" class="wrong" role="alert"></p></div>
+    <p class="quiet">Tips from Guide are silent, unless you tick "Say tips out loud" where you start Guide.</p>
+  </section>
+  <section id="detail" class="page" hidden>
+    <header>
+      <canvas id="head" width="26" height="26" aria-hidden="true"></canvas>
+      <div><h2 id="name"></h2><p id="note"></p></div>
+      <p id="state" role="status"></p>
+    </header>
+
+    <form id="address">
+      <label for="url">Address</label>
+      <div class="line"><input id="url" type="text" spellcheck="false" autocomplete="off" placeholder="https://.../v1"><button id="saveurl">Save</button></div>
+      <p id="urlnote" class="wrong" role="alert"></p>
+    </form>
+
+    <div id="keypart">
+      <h3 id="keytitle">API key</h3>
+      <!-- Python lays its own field exactly on #keyslot. A key is never typed into this page. -->
+      <div class="line" id="keyline"><div id="keyslot" tabindex="0"></div><button id="showkey" type="button" aria-pressed="false">Show</button><button id="savekey" type="button" class="main">Save key</button></div>
+      <p id="keywrong" class="wrong" role="alert"></p>
+      <p id="keynote"></p>
+      <div class="line"><button id="getkey" type="button"></button><button id="forget" type="button">Remove key</button></div>
+    </div>
+
+    <form id="modelpart">
+      <label for="model">Model</label>
+      <div class="line"><input id="model" type="text" spellcheck="false" autocomplete="off" placeholder="Search, or type a name"><button id="usemodel">Use this</button><button id="load" type="button">Load list</button></div>
+      <p id="modelnote" role="status"></p>
+      <ul id="models"></ul>
+    </form>
+
+    <div id="testpart">
+      <div class="line"><button id="test" type="button">Test it</button><p id="tested" role="status"></p></div>
+    </div>
+
+    <div>
+      <h3>Its turn</h3>
+      <p id="turnnote">The first one that is free gets the job. If it hits its limit, the next one takes over.</p>
+      <ul id="turns"></ul>
+    </div>
+  </section>
+  <footer>Free AI plans may use what you send to improve their products. Send nothing private.</footer>
+</main>
+<script src="qrc:///qtwebchannel/qwebchannel.js"></script>
+<script src="robots.js"></script>
+<script src="settings.js"></script>
+</body>
+</html>

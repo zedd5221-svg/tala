@@ -1,0 +1,4 @@
+{
+  "python.defaultInterpreterPath": "D:\\venvs\\tala\\Scripts\\python.exe",
+  "files.exclude": {"**/__pycache__": true}
+}

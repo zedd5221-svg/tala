@@ -1,0 +1,61 @@
+main { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100vh; background: var(--dock); }
+.title { border-bottom: 4px solid var(--raised); }
+
+.page { display: flex; flex-direction: column; gap: 14px; min-height: 0; padding: 12px 20px; overflow-y: auto; background: var(--dock); scrollbar-color: var(--line) var(--dock); }
+.page header { display: flex; gap: 14px; align-items: center; }
+#head { flex: none; width: 78px; height: 78px; image-rendering: pixelated; }
+#name { font-size: 24px; line-height: 32px; }
+#note { color: var(--quiet); }
+#state { margin-left: auto; padding: 2px 8px; max-width: 45%; background: var(--raised); }
+#state.idle { background: var(--green); color: var(--ink); }
+#state.working, #state.cooldown { background: var(--amber); color: var(--ink); }
+h3, label { display: block; font-size: 16px; font-weight: normal; color: var(--amber); }
+.line { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 6px; }
+.line input { flex: 1; min-width: 200px; }
+.line button { padding: 0 16px; }
+.line p { flex: 1; min-width: 0; }
+.page p { overflow-wrap: anywhere; }
+#keynote, #modelnote { color: var(--quiet); margin-top: 4px; }
+.wrong, #modelnote.wrong { color: var(--red); }
+.wrong:empty { display: none; }
+
+#models { max-height: 184px; margin-top: 6px; overflow-y: auto; list-style: none; background: var(--deep); scrollbar-color: var(--line) var(--deep); }
+#models:empty { display: none; }
+#models button { display: flex; justify-content: space-between; gap: 12px; align-items: center; width: 100%; padding: 0 12px; text-align: left; background: none; box-shadow: none; overflow-wrap: anywhere; }
+#models button:hover, #models button[aria-pressed="true"] { background: var(--raised); color: var(--text); }
+#models button:active { padding-top: 0; }
+#models button:focus-visible { outline-offset: -4px; }
+#models .free { flex: none; color: var(--green); }
+#models .paid { flex: none; color: var(--quiet); }
+
+#turnnote { color: var(--quiet); margin-top: 4px; }
+#turns { list-style: none; margin-top: 6px; }
+#turns li { display: grid; grid-template-columns: 90px 1fr auto auto; gap: 8px; align-items: center; margin-bottom: 8px; }
+#turns button { padding: 0 16px; }
+
+footer { padding: 10px 20px; background: var(--amber); color: var(--ink); }
+
+/* Looks like the real field that lies on it, for the moment it scrolls out of view. */
+#keyslot { flex: 1; min-width: 200px; height: 44px; background: var(--deep); box-shadow: inset 0 0 0 2px var(--line); }
+#keyslot:focus { outline: none; }
+#showkey { min-width: 84px; }
+#keywrong { margin-top: 4px; }
+
+/* The voice */
+.quiet { color: var(--quiet); }
+#mouth, #ear, #hello { flex: none; width: 76px; height: 72px; image-rendering: pixelated; }
+#level { flex: none; width: 120px; height: 16px; image-rendering: pixelated; }
+#practice { min-width: 104px; }
+#mics { margin-top: 6px; background: var(--deep); }
+#voices { margin-top: 6px; background: var(--deep); }
+#voices:empty::before { content: "Looking for voices..."; display: block; padding: 11px 12px; color: var(--quiet); }
+#english { margin-top: 4px; }
+#progress { display: block; width: 320px; max-width: 100%; height: 16px; margin-top: 10px; image-rendering: pixelated; }
+#windowsnote { margin-top: 6px; }
+#voice .pick, #mic .pick, #start .pick { color: var(--text); }
+#mic .line .pick input, #start .line .pick input { flex: none; min-width: 0; }
+#mic .line > .pick, #start .line > .pick { padding: 0 16px 0 12px; background: var(--deep); }
+#mic .line > .pick:has(:checked), #start .line > .pick:has(:checked) { background: var(--raised); }
+#voice > .pick { align-self: flex-start; padding: 0 16px 0 12px; background: var(--deep); }
+#voice input[type="range"], #mic input[type="range"] { display: block; width: 280px; height: 44px; accent-color: var(--amber); }
+#try { min-width: 104px; }

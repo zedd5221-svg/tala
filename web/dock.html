@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dock</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="dock.css">
+</head>
+<body>
+<main id="dock" class="sleeping">
+  <canvas id="face" width="38" height="36" aria-hidden="true"></canvas>
+  <div id="bar">
+    <button id="sleeping" type="button"><b id="name"></b><span id="how">Ctrl+Shift+Space</span></button>
+
+    <form id="listening" hidden>
+      <div id="mic" class="line" hidden><canvas id="meter" width="32" height="12" aria-hidden="true"></canvas><p id="hearing" role="status"></p><button id="talk" type="button">Talk</button></div>
+      <p id="note"></p>
+      <div class="line"><input id="question" type="text" maxlength="4000" autocomplete="off" aria-label="Your question" aria-describedby="note"><button class="main">Ask</button><button id="cancel" type="button">Cancel</button></div>
+    </form>
+
+    <section id="first" tabindex="-1" aria-labelledby="firstnote" hidden>
+      <p id="firstwatch" class="watch"><b>Watching</b> <span></span></p>
+      <p id="firstnote"></p>
+      <img id="picture" alt="The screenshot">
+      <div class="line"><button id="yes" type="button" class="main">Send it</button><button id="without" type="button">Ask without it</button><button id="no" type="button">Cancel</button></div>
+    </section>
+
+    <form id="start" novalidate hidden>
+      <p id="startnote">Pick one window. I look at it every 2 seconds, on this computer only. When a check is worth it, one picture of it goes to an AI.</p>
+      <div id="windows" role="radiogroup" aria-label="The window to watch"></div>
+      <label for="goal">What are you working on?</label>
+      <input id="goal" type="text" maxlength="300" autocomplete="off" placeholder="For example: a login page in Python">
+      <div class="line" role="radiogroup" aria-label="Kind of work">
+        <label class="pick"><input type="radio" name="mode" value="coding"><span>Coding</span></label>
+        <label class="pick"><input type="radio" name="mode" value="writing"><span>Writing</span></label>
+      </div>
+      <div class="line numbers">
+        <label><input id="minutes" type="number" min="1" max="15"> minutes or more between checks</label>
+        <label><input id="cap" type="number" min="1" max="500"> checks a day at most</label>
+        <label class="pick"><input id="aloud" type="checkbox"><span>Say tips out loud</span></label>
+      </div>
+      <div class="line"><button id="begin" class="main">Start watching</button><button id="leave" type="button">Cancel</button></div>
+    </form>
+
+    <section id="watching" hidden>
+      <p class="watch"><b>Watching</b> <span></span></p>
+      <p id="status" role="status"></p>
+      <div class="line"><button id="check" type="button">Check now</button><button id="end" type="button">Stop</button></div>
+    </section>
+
+    <section id="tip" hidden>
+      <p class="watch"><b>Watching</b> <span></span></p>
+      <div role="status"><p id="kind"></p><p id="hint"></p><p id="fix"></p></div>
+      <div class="line"><button id="more" type="button" class="main">Show me</button><button id="got" type="button">Got it</button><button id="bad" type="button">Not useful</button></div>
+    </section>
+
+    <section id="looking" hidden>
+      <canvas id="robot" width="26" height="26" aria-hidden="true"></canvas>
+      <div><p id="who" role="status"></p><p id="asked"></p></div>
+      <button id="stop" type="button">Stop</button>
+    </section>
+
+    <section id="speaking" hidden>
+      <p id="by"></p>
+      <p id="typed" aria-hidden="true"></p>
+      <p id="said" class="unseen" role="status"></p>
+      <div class="line"><button id="hush" type="button" class="main">Stop</button><button id="again" type="button">Ask again</button><button id="close" type="button">Close</button></div>
+    </section>
+  </div>
+</main>
+<script src="qrc:///qtwebchannel/qwebchannel.js"></script>
+<script src="sound.js"></script>
+<script src="robots.js"></script>
+<script src="dock.js"></script>
+</body>
+</html>

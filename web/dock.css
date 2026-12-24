@@ -1,0 +1,64 @@
+/* The window is exactly as big as #dock. The head floats a little above the bar. */
+body { background: transparent; }
+#dock { position: fixed; left: 50%; bottom: 0; padding-top: 16px; transform: translateX(-50%); }
+#dock.sleeping { width: 290px; }
+#dock.listening, #dock.looking { width: 560px; }
+#dock.first, #dock.speaking, #dock.tip { width: 720px; }
+#dock.start { width: 640px; }
+#dock.watching { width: 460px; }
+
+#face { position: absolute; z-index: 1; left: 10px; bottom: 4px; width: 76px; height: 72px; image-rendering: pixelated; pointer-events: none; }
+#dock:not(.sleeping, .looking) #face { bottom: auto; top: 0; }
+
+/* Corners cut in steps, like a pixel drawing. */
+#bar { padding: 4px; background: var(--line); clip-path: polygon(0 8px, 4px 8px, 4px 4px, 8px 4px, 8px 0, calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 8px, 100% 8px, 100% calc(100% - 8px), calc(100% - 4px) calc(100% - 8px), calc(100% - 4px) calc(100% - 4px), calc(100% - 8px) calc(100% - 4px), calc(100% - 8px) 100%, 8px 100%, 8px calc(100% - 4px), 4px calc(100% - 4px), 4px calc(100% - 8px), 0 calc(100% - 8px)); }
+#bar > * { width: 100%; min-height: 60px; padding: 8px 12px 8px 88px; background: var(--dock); }
+
+#sleeping { display: flex; flex-direction: column; justify-content: center; text-align: left; box-shadow: none; }
+#sleeping:hover:enabled { background: var(--raised); }
+#sleeping:active:enabled { padding-top: 8px; box-shadow: none; }
+#sleeping:focus-visible { outline-offset: -4px; }
+#sleeping b { font-weight: normal; color: var(--amber); }
+#sleeping span { color: var(--quiet); }
+
+.line { display: flex; gap: 8px; margin-top: 8px; }
+.line button { padding: 0 16px; }
+#mic { align-items: center; min-height: 44px; margin-top: 0; }
+#mic p { flex: 1; color: var(--amber); }
+#meter { flex: none; width: 64px; height: 24px; image-rendering: pixelated; }
+#question { flex: 1; min-width: 0; }
+#note { overflow: hidden; color: var(--quiet); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; }
+#note.not { color: var(--amber); }
+
+#first:focus { outline: none; }
+#picture { display: block; max-width: 100%; max-height: 330px; margin-top: 8px; box-shadow: 0 0 0 2px var(--line); }
+
+#looking { display: flex; gap: 10px; align-items: center; }
+#looking div { flex: 1; min-width: 0; }
+#robot { flex: none; width: 52px; height: 52px; image-rendering: pixelated; }
+#asked { overflow: hidden; color: var(--quiet); white-space: nowrap; text-overflow: ellipsis; }
+#stop { min-width: 84px; }
+
+#by { color: var(--amber); }
+#typed { max-height: 220px; overflow-y: auto; overflow-wrap: anywhere; white-space: pre-wrap; user-select: text; scrollbar-color: var(--line) var(--dock); }
+.unseen { position: absolute; width: 1px; height: 1px; min-height: 0; overflow: hidden; clip-path: inset(50%); }
+
+/* Guide */
+.watch { overflow: hidden; color: var(--quiet); white-space: nowrap; text-overflow: ellipsis; }
+.watch b { font-weight: normal; color: var(--amber); }
+#hush { min-width: 84px; }
+#status { min-height: 22px; overflow-wrap: anywhere; }
+#start > label { display: block; margin-top: 8px; }
+#startnote { color: var(--quiet); }
+.numbers > .pick { margin-left: -12px; background: none; }
+#windows { max-height: 152px; margin-top: 8px; overflow-y: auto; background: var(--deep); box-shadow: 0 0 0 2px var(--line); scrollbar-color: var(--line) var(--deep); }
+.line > .pick { padding: 0 16px 0 12px; background: var(--deep); }
+.line > .pick:has(:checked) { background: var(--raised); }
+#goal { width: 100%; margin-top: 4px; }
+.numbers { flex-wrap: wrap; gap: 8px 20px; }
+input[type="number"] { width: 60px; min-height: 44px; padding: 0 8px; font: inherit; color: var(--text); background: var(--deep); border: 0; box-shadow: inset 0 0 0 2px var(--line); user-select: text; }
+input[type="number"]::-webkit-inner-spin-button { display: none; }
+input[type="number"]:focus { outline: none; box-shadow: inset 0 0 0 2px var(--amber); }
+#kind { margin-top: 8px; color: var(--amber); overflow-wrap: anywhere; }
+#hint, #fix { max-height: 176px; overflow-y: auto; overflow-wrap: anywhere; white-space: pre-wrap; user-select: text; scrollbar-color: var(--line) var(--deep); }
+#fix { margin-top: 8px; padding: 10px 12px; background: var(--deep); box-shadow: inset 0 0 0 2px var(--line); }

@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Tala",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/main.py",
+      "python": "D:\\venvs\\tala\\Scripts\\python.exe",
+      "console": "integratedTerminal"
+    }
+  ]
+}
